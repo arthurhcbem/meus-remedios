@@ -1,50 +1,100 @@
-# Welcome to your Expo app 👋
+# Meus Remédios 💊
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo mobile desenvolvido em **React Native (Expo)** com back-end em **Python (FastAPI)**. O projeto permite o gerenciamento completo (CRUD) de uma lista de medicamentos, incluindo definição de dosagens, datas de início e intervalos entre as doses.
 
-## Get started
+---
 
-1. Install dependencies
+## 🛠️ Tecnologias Utilizadas
 
-   ```bash
-   npm install
-   ```
+| Camada | Tecnologias |
+|---|---|
+| **Front-end** | React Native, Expo, Axios |
+| **Back-end** | Python, FastAPI, Uvicorn |
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🚀 Como rodar o projeto localmente
 
-In the output, you'll find options to open the app in a
+Para que o aplicativo funcione, é necessário rodar o back-end e o front-end **simultaneamente em terminais separados**.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Passo 1 — Back-end (API)
 
-## Get a fresh project
+O servidor precisa estar ativo para que o app consiga buscar, salvar, editar e excluir medicamentos.
 
-When you're ready, run:
-
+**1. Navegue até a pasta da API:**
 ```bash
-npm run reset-project
+cd remedios-api
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+**2. Ative o ambiente virtual do Python:**
+```bash
+source venv/bin/activate
+```
 
-## Learn more
+**3. Instale as dependências** *(somente na primeira vez):*
+```bash
+pip install -r requirements.txt
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+**4. Inicie o servidor:**
+```bash
+python run.py
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+> ✅ O servidor estará escutando em `http://0.0.0.0:8000`.
+> Acesse a documentação interativa (Swagger) em: **http://127.0.0.1:8000/docs**
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+### Passo 2 — Front-end (Aplicativo)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Com o servidor rodando, abra uma **nova aba ou janela** no terminal.
+
+**1. Navegue até a pasta do aplicativo:**
+```bash
+cd remedios-app
+```
+
+**2. Instale as dependências do Node** *(somente na primeira vez):*
+```bash
+npm install
+```
+
+**3. Inicie o empacotador do Expo:**
+```bash
+npx expo start
+```
+
+**4.** Pressione **`i`** no terminal para abrir o aplicativo no Simulador do iOS.
+
+---
+
+## 🔌 Configuração de Conexão
+
+> ⚠️ **Importante:** o arquivo responsável por conectar o app ao back-end é o `services/api.ts`. A `baseURL` deve ser ajustada conforme o ambiente utilizado.
+
+| Ambiente | URL |
+|---|---|
+| **iOS Simulator** *(padrão)* | `http://127.0.0.1:8000` |
+| **Emulador Android** | `http://10.0.2.2:8000` |
+| **Aparelho físico (Wi-Fi)** | `http://<SEU_IP_LOCAL>:8000` *(ex: `http://192.168.0.251:8000`)* |
+
+Após alterar o arquivo, pressione **`r`** no terminal do Expo para recarregar o aplicativo.
+
+---
+
+## 📁 Estrutura Principal do Front-end
+
+```
+remedios-app/
+├── app/
+│   └── index.tsx          # Tela principal, lista de medicamentos e controle do Modal
+├── components/
+│   └── RemedioCard.tsx    # Componente visual individual de cada medicamento
+├── services/
+│   └── api.ts             # Configuração do Axios para comunicação com o back-end
+└── types/
+    └── remedio.ts         # Tipagem TypeScript (snake_case: data_inicio, intervalo_horas)
+```
